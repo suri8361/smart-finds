@@ -86,184 +86,148 @@ export interface HeroSet {
 }
 
 export const HERO_SEASONS: Record<HeroSeason, HeroSet[]> = {
-  // WINTER (Nov–Feb): sweaters, coats, velvet, warm colors, cozy home.
-  // Every set has at least one Tried & True find (T&T) that fits winter.
   winter: [
-    // 1. girls' plaid suspender skirt outfit (T&T) · grey crystal-flower sweater · white faux fur throw
     {
       tall: "shein-1pc-young-girl-cute-retro-casual-plaid",
       top: { slug: "anewsta-handmade-crystal-velvet-commuter-christmas-round-neck", focus: "top" },
       bottom: { slug: "bedsure-fluffy-bubble-faux-fur-throw-blanket-50", focus: "top" },
     },
-    // 2. black sweater & tweed skirt · leopard-sleeve striped sweatshirt (T&T) · boys' wool coats
     {
       tall: "mobula-sound-spring-autumn-versatile-fashion-tweed-button",
       top: { slug: "emery-rose-women-s-black-leopard-print-striped", focus: "bottom" },
-      bottom: { slug: "winter-woolen-jacket-for-boy-new-2024-korean", focus: "top" },
+      bottom: { slug: "young-boy-plain-dual-pocket-long-sleeve-hooded", focus: "top" },
     },
-    // 3. stand collar maxi dress · girls' grey knit collar cardigan (T&T) · girls' plaid pinafore
     {
       tall: "anewsta-autumn-winter-new-fashion-elegant-stand-collar",
       top: { slug: "tween-girl-knitted-embroidered-collar-button-up-cardigan", focus: "center" },
       bottom: { slug: "girls-korean-style-academy-retro-plaid-outfit-vintage", focus: "top" },
     },
-    // 4. brown satin shirt dress · over-the-knee boots (T&T) · girls' velvet Shabbos sets
     {
       tall: "balvessa-women-s-elegant-commute-shirt-and-skirt",
-      top: { slug: "women-comfortable-high-stretch-over-the-knee-boots", focus: "center" },
-      bottom: { slug: "bloom-kids-velvet-shabbos-2-piece-set-for", focus: "top" },
+      top: { slug: "cable-knit-sweater", focus: "top" },
+      bottom: { slug: "black-velvet-and-satin-dress", focus: "top" },
     },
-    // 5. knit cardigan & long skirt · leopard-sleeve raglan sweatshirt (T&T) · kids' down coats
     {
       tall: "knit-sweaters-cropped-cardigan-woman-knitwear-fashion-casual",
       top: { slug: "wildy-boho-summer-to-fall-leopard-print-round", focus: "top" },
       bottom: { slug: "ap-2025-winter-design-waterproof-fabric-children-down", focus: "top" },
     },
-    // 6. burgundy maternity dress · girls' cream knit cardigan (T&T) · baby velvet overcoat
     {
       tall: "shein-maternity-casual-maternity-solid-color-turndown-collar",
       top: { slug: "tween-girl-knit-cardigan-with-embroidered-floral-trim", focus: "center" },
       bottom: { slug: "souflis-french-vintage-autumn-winter-new-thickened-long", focus: "top" },
     },
-    // 7. black velvet & satin gown · reversible cotton duvet & sheet set · girls' black patterned tights (T&T)
     {
       tall: "women-s-round-neck-long-sleeve-paneled-maxi",
       top: "reversible-cotton-duvet-and-sheet-set",
       bottom: { slug: "1pair-girls-solid-casual-fishnet-tights-for-daily", focus: "center" },
     },
-    // 8. lantern sleeve satin dress · knit pullover in the snow · boys' navy sailboat sweatshirt (T&T)
     {
       tall: "lilora-solid-lantern-sleeve-satin-dress",
       top: { slug: "firerie-plus-size-women-solid-color-crew-neck", focus: "top" },
       bottom: { slug: "boys-lined-crew-neck-sweatshirt-with-cute-cartoon", focus: "center" },
     },
-    // 9. velvet dress set · kids' leather snow boots · baby grey knit suspender leggings (T&T)
     {
       tall: "as-2024-fall-winter-velvet-woman-clothes-adjustable",
       top: "2025-new-winter-baby-snow-boots-leather-warm",
       bottom: { slug: "infant-baby-girl-boy-suspender-leggings-high-waist", focus: "center" },
     },
-    // 10. embroidered sweater & skirt · grey beaded cardigan · girls' black cherry-print hoodie (T&T)
     {
       tall: "as-aw26-trendy-woman-teen-clothes-embroidered-crewneck",
       top: { slug: "anewsta-gray-french-design-beaded-decoration-knit-cardigan", focus: "top" },
       bottom: { slug: "girls-watercolor-cherry-and-bow-back-print-pullover", focus: "center" },
     },
-    // 11. grey Peter Pan collar coat · wool-blend rhinestone sweater · baby boy's black bear sweatshirt (T&T)
     {
       tall: "allegra-k-womens-peter-pan-collar-overcoat-single",
       top: { slug: "anewsta-autumn-winter-elegant-wool-blend-solid-color", focus: "top" },
       bottom: { slug: "shein-cute-bear-baby-boy-casual-minimalist-cartoon", focus: "center" },
     },
-    // 12. navy shirt dress · toddler's quilted bomber jacket (T&T) · girl's contrast collar jacket
     {
       tall: "2026-spring-summer-elegant-cotton-linen-blend-buttoned",
       top: { slug: "shein-baby-boy-girl-zip-up-quilted-bomber", focus: "top" },
       bottom: { slug: "elladie-kids-1pc-young-girl-comfortable-casual-elegant", focus: "top" },
     },
-    // 13. brown long sleeve dress · girls' cream knit cardigan (T&T) · baby boy's quilted hoodie
     {
       tall: "long-sleeve-plaid-dress",
       top: { slug: "tween-girl-knit-cardigan-with-embroidered-floral-trim", focus: "center" },
       bottom: { slug: "cozy-pixies-baby-boy-army-green-hooded-sweatshirt", focus: "top" },
     },
   ],
-
-  // SPRING (Mar–Apr): light dresses, soft colors, Pesach table. Every set has one T&T find.
   spring: [
-    // 1. embroidered lace dress · pink striped puff sleeve blouse (T&T) · baby girl heart pinafore
     {
       tall: "anewsta-embroidered-lace-trim-spring-summer-elegant-modern",
       top: { slug: "vixey-self-tie-back-collared-button-up-puff", focus: "top" },
       bottom: "shein-babygirl-pink-cute-heart-pattern-pinafore-dress",
     },
-    // 2. magenta shirt dress · crochet lace tablecloth · pull-back car set with play mat (T&T)
     {
       tall: "anewsta-women-s-new-fashionable-elegant-valentine-s",
       top: "crochet-lace-tablecloth",
       bottom: "pull-back-car-set-with-play-mat",
     },
-    // 3. floral polka dot dress · girls' denim maxi skirt (T&T) · girls' duck hoodie
     {
       tall: "anewsta-spring-summer-new-arrival-elegant-vacation-style",
       top: { slug: "girl-s-casual-minimalist-front-button-a-line", focus: "center" },
       bottom: { slug: "little-girls-hooded-sweatshirt-tween-girls-graphic-print", focus: "top" },
     },
-    // 4. white belted puff sleeve gown (T&T) · magnetic building blocks · girls' apricot floral dress
     {
       tall: "solid-color-printed-waist-belt-decor-v-neck",
       top: "kids-magnetic-building-blocks-3-year-olds-and",
       bottom: { slug: "tween-girls-waist-girls-apricot-floral-print-long", focus: "top" },
     },
-    // 5. floral organza dress · turquoise enamel heart earrings (T&T) · baby romper & girl's dress
     {
       tall: "anewsta-elegant-waist-cinched-full-skirt-colorful-spring",
       top: { slug: "stylish-and-versatile-enamel-heart-s925-sterling-silver", focus: "top" },
       bottom: { slug: "2026-new-children-clothes-spring-long-sleeved-cotton", focus: "top" },
     },
   ],
-
-  // SUMMER (May–Aug): light fabrics and puff sleeves (still modest: no sleeveless). Every set has one T&T find.
   summer: [
-    // 1. embroidered puff sleeve set · blue striped shirt (T&T) · girls' apricot floral dress
     {
       tall: "anewsta-elegant-women-s-commuting-minimalist-summer-embroidered",
       top: { slug: "resyla-blue-striped-loose-short-sleeve-shirt-new", focus: "center" },
       bottom: { slug: "tween-girls-waist-girls-apricot-floral-print-long", focus: "top" },
     },
-    // 2. maternity floral dress · pink striped puff sleeve blouse (T&T) · baby romper & girl's dress
     {
       tall: "shein-pregnant-women-summer-elegant-wedding-style-all",
       top: { slug: "vixey-self-tie-back-collared-button-up-puff", focus: "top" },
       bottom: { slug: "2026-new-children-clothes-spring-long-sleeved-cotton", focus: "top" },
     },
-    // 3. off-white pintuck gown · turquoise enamel heart earrings (T&T) · girls' ditsy floral blouse
     {
       tall: "enchnt-off-white-summer-elegant-wedding-guest-women",
       top: { slug: "stylish-and-versatile-enamel-heart-s925-sterling-silver", focus: "top" },
       bottom: { slug: "loomiva-young-girl-ditsy-floral-peter-pan-collar", focus: "top" },
     },
-    // 4. white belted puff sleeve gown (T&T) · LED balloons · baby girls' embroidered dresses
     {
       tall: "solid-color-printed-waist-belt-decor-v-neck",
       top: "balloons-10-strings-of-balloons-with-led-luminous",
       bottom: { slug: "autumn-sisters-dress-baby-bodysuit-flower-embroidery-dress", focus: "top" },
     },
-    // 5. colorblock maxi shirt dress · girls' denim maxi skirt (T&T) · wooden play kitchen
     {
       tall: "aveloria-modichic-spring-summer-black-white-yellow-red",
       top: { slug: "girl-s-casual-minimalist-front-button-a-line", focus: "center" },
       bottom: "best-choice-products-kids-wooden-cottage-play-kitchen",
     },
   ],
-
-  // FALL (Sep–Oct): browns and rust, Yom Tov table, early sweaters. Every set has one T&T find.
   fall: [
-    // 1. leopard-sleeve raglan sweatshirt (T&T) · pomegranate placemats · girl's maple leaf sweatshirt
     {
       tall: "wildy-boho-summer-to-fall-leopard-print-round",
-      top: "judaica-table-dinner-pomegranate-placemat-for-rosh-hashanah",
+      top: "zydsubgs-gold-leaf-napkin-rings-set-of-8",
       bottom: { slug: "colorful-autumn-maple-leaf-print-crewneck-thin-sweatshirt", focus: "top" },
     },
-    // 2. embroidered sweater & skirt · leopard-sleeve striped sweatshirt (T&T) · girls' corduroy leopard dresses
     {
       tall: "as-aw26-trendy-woman-teen-clothes-embroidered-crewneck",
       top: { slug: "emery-rose-women-s-black-leopard-print-striped", focus: "bottom" },
       bottom: { slug: "1pc-spring-autumn-young-girl-stylish-dress-corduroy", focus: "top" },
     },
-    // 3. printed maxi dress · girls' grey knit collar cardigan (T&T) · boy's tractor sweatshirt
     {
       tall: "solivie-women-s-autumn-vintage-romantic-bohemian-dress",
       top: { slug: "tween-girl-knitted-embroidered-collar-button-up-cardigan", focus: "center" },
       bottom: { slug: "autumn-sports-shirt-for-young-children-and-boys", focus: "top" },
     },
-    // 4. brown satin maxi dress · girls' cream knit cardigan (T&T) · girls' brown floral dresses
     {
       tall: "round-neck-long-sleeve-satin-maxi-dress-waist",
       top: { slug: "tween-girl-knit-cardigan-with-embroidered-floral-trim", focus: "center" },
-      bottom: { slug: "2026-new-spring-brown-long-sleeves-sister-clothes", focus: "top" },
+      bottom: { slug: "adorable-girls-checked-jumper-and-shirt-sold-separately", focus: "top" },
     },
-    // 5. navy shirt dress · toddler's quilted bomber jacket (T&T) · toddler plaid jumper & turtleneck
     {
       tall: "2026-spring-summer-elegant-cotton-linen-blend-buttoned",
       top: { slug: "shein-baby-boy-girl-zip-up-quilted-bomber", focus: "top" },

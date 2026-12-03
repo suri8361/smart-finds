@@ -81,9 +81,32 @@ export function ProductFormFields({ form, updateField, onNameChange, onSlugChang
                   </option>
                 ))}
             </optgroup>
+            <optgroup label="Shoes">
+              {productCategories
+                .filter((category) => category.group === "shoes")
+                .map((category) => (
+                  <option key={category.value} value={category.value}>
+                    {category.label}
+                  </option>
+                ))}
+            </optgroup>
+            <optgroup label="Jewelry & Accessories">
+              {productCategories
+                .filter((category) => category.group === "jewelry-accessories")
+                .map((category) => (
+                  <option key={category.value} value={category.value}>
+                    {category.label}
+                  </option>
+                ))}
+            </optgroup>
             <optgroup label="Everything else">
               {productCategories
-                .filter((category) => category.group !== "fashion-style")
+                .filter(
+                  (category) =>
+                    category.group !== "fashion-style" &&
+                    category.group !== "shoes" &&
+                    category.group !== "jewelry-accessories"
+                )
                 .map((category) => (
                   <option key={category.value} value={category.value}>
                     {category.label}

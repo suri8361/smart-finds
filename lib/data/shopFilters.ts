@@ -43,6 +43,30 @@ export const isForBoys = (product: Product) => {
   return who === "boys" || who === "both";
 };
 
+/**
+ * Suspender skirts / suspender dresses appear under BOTH Skirts and Dresses
+ * (Sara, Nov 8, 2026) without altering stored `catalog.json` category values.
+ * Scoped to skirt/dress/set items whose name or slug describes a suspender
+ * skirt/dress so blouses ("pairs with a suspender skirt") and suspender
+ * leggings are never pulled in.
+ */
+export function isSuspenderSkirt(product: Product): boolean {
+  if (product.category !== "skirts" && product.category !== "dresses" && product.category !== "sets") {
+    return false;
+  }
+  const text = `${product.name} ${product.slug}`.toLowerCase();
+  if (!text.includes("suspender")) return false;
+  return /\b(skirt|dress|pinafore|jumper)\b/.test(text);
+}
+
+/** Whether a product belongs to a specific ProductCategoryType (primary, secondary, or suspender-skirt rule). */
+export function productMatchesCategory(product: Product, category: ProductCategoryType): boolean {
+  if (product.category === category) return true;
+  if (product.secondaryCategories?.includes(category)) return true;
+  if ((category === "skirts" || category === "dresses") && isSuspenderSkirt(product)) return true;
+  return false;
+}
+
 export interface ShopperFilter {
   value: string;
   label: string;
@@ -53,9 +77,9 @@ export interface ShopperFilter {
 
 export const shopperFilters: ShopperFilter[] = [
   { value: "women", label: "Women", match: (p) => p.audience === "women" || p.audience === "unisex-adult" },
-  { value: "maternity", label: "Maternity", match: (p) => p.maternity === true },
   { value: "men", label: "Men", match: (p) => p.audience === "men" || p.audience === "unisex-adult" },
   { value: "kids", label: "Kids", match: (p) => !!p.audience && KID_AUDIENCES.includes(p.audience) },
+  { value: "maternity", label: "Maternity", match: (p) => p.maternity === true },
   { value: "girls", label: "Girls", kids: true, match: isForGirls },
   { value: "boys", label: "Boys", kids: true, match: isForBoys },
   {
@@ -75,21 +99,67 @@ export function filterByShopper(products: Product[], value: string | undefined):
   return filter ? products.filter(filter.match) : products;
 }
 
+export interface TypeFilterOption {
+  value: string;
+  label: string;
+  match: (product: Product) => boolean;
+}
+
+/**
+ * Type filter definitions — preserves the vocabulary order from
+ * `productCategories`, merging Sweaters + Cardigans into one unified
+ * "Sweaters & Cardigans" chip and labelling `coats-jackets` as
+ * "Jackets & Coats" (Sara, Nov 8, 2026) while keeping `catalog.json` values
+ * intact.
+ */
+const typeFilterDefs: TypeFilterOption[] = (() => {
+  const defs: TypeFilterOption[] = [];
+  let addedSweaters = false;
+  for (const category of productCategories) {
+    if (category.value === "sweaters" || category.value === "cardigans") {
+      if (!addedSweaters) {
+        addedSweaters = true;
+        defs.push({
+          value: "sweaters-cardigans",
+          label: "Sweaters & Cardigans",
+          match: (p) => productMatchesCategory(p, "sweaters") || productMatchesCategory(p, "cardigans"),
+        });
+      }
+      continue;
+    }
+    defs.push({
+      value: category.value,
+      label: category.label,
+      match: (p) => productMatchesCategory(p, category.value),
+    });
+  }
+  return defs;
+})();
+
+/** Normalize legacy `?type=sweaters` or `?type=cardigans` query params to the merged filter. */
+export function normalizeTypeParam(value: string | undefined): string | undefined {
+  if (value === "sweaters" || value === "cardigans") return "sweaters-cardigans";
+  return value;
+}
+
 export function filterByType(products: Product[], value: string | undefined): Product[] {
-  return value ? products.filter((product) => product.category === value) : products;
+  const normalized = normalizeTypeParam(value);
+  if (!normalized) return products;
+  const def = typeFilterDefs.find((option) => option.value === normalized);
+  return def ? products.filter(def.match) : products;
 }
 
 export function filterByHoliday(products: Product[], value: string | undefined): Product[] {
   return value ? products.filter((product) => product.holidays?.includes(value as never)) : products;
 }
 
-/** Item types present in `products`, in the vocabulary's order, with counts. */
-export function typeOptions(products: Product[]): { value: ProductCategoryType; label: string; count: number }[] {
-  return productCategories
-    .map((category) => ({
-      value: category.value,
-      label: category.label,
-      count: products.filter((product) => product.category === category.value).length,
+/** Item types present in `products`, in vocabulary order, with counts. */
+export function typeOptions(products: Product[]): { value: string; label: string; count: number }[] {
+  return typeFilterDefs
+    .map((option) => ({
+      value: option.value,
+      label: option.label,
+      count: products.filter(option.match).length,
     }))
     .filter((option) => option.count > 0);
 }

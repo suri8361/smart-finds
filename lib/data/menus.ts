@@ -22,7 +22,7 @@ export function getFashionMenu(): MenuLink[] {
     }
   }
   if (fashion.some((product) => product.category === "coats-jackets")) {
-    links.push({ href: "/category/fashion-style?type=coats-jackets", label: "Outerwear" });
+    links.push({ href: "/category/fashion-style?type=coats-jackets", label: "Jackets & Coats" });
   }
   return links;
 }

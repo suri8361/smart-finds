@@ -50,6 +50,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   await loadCatalog();
   return (
     <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} h-full antialiased`}>
+      <head>
+        <meta
+          name="impact-site-verification"
+          content="4b728829-5014-45cb-bf5c-9a2551c232f6"
+          {...({ value: "4b728829-5014-45cb-bf5c-9a2551c232f6" } as Record<string, string>)}
+        />
+      </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <Header />
         <main className="flex-1 pb-16 lg:pb-0">{children}</main>

@@ -27,7 +27,11 @@ export function ProductImage({ product, className, iconClassName = "h-10 w-10 te
   const categoryGroup = categoryGroupSlug ? getCategoryBySlug(categoryGroupSlug) : undefined;
 
   if (product.image) {
-    const isFashion = categoryGroupSlug === "fashion-style" || categoryGroupSlug === "shabbos-elegant";
+    const keepWholePhoto =
+      categoryGroupSlug === "fashion-style" ||
+      categoryGroupSlug === "shabbos-elegant" ||
+      categoryGroupSlug === "shoes" ||
+      categoryGroupSlug === "jewelry-accessories";
     return (
       <div className={cn("overflow-hidden bg-taupe-200", className)}>
         {/* eslint-disable-next-line @next/next/no-img-element -- product photos can come from any store's arbitrary domain, so next/image's fixed remotePatterns allowlist isn't practical here. */}
@@ -36,7 +40,7 @@ export function ProductImage({ product, className, iconClassName = "h-10 w-10 te
           alt={product.name}
           loading="lazy"
           decoding="async"
-          className={cn("h-full w-full", isFashion ? "object-contain" : "object-cover")}
+          className={cn("h-full w-full", keepWholePhoto ? "object-contain" : "object-cover")}
         />
       </div>
     );

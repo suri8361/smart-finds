@@ -1,4 +1,4 @@
-import { Baby, BadgeCheck, CalendarHeart, ChefHat, Cpu, Gem, Monitor, PackageOpen, Shirt, Sparkles, Tent, ToyBrick } from "lucide-react";
+import { Baby, BadgeCheck, CalendarHeart, ChefHat, Cpu, Footprints, Gem, Monitor, PackageOpen, Shirt, Sparkles, Tent, ToyBrick, Watch } from "lucide-react";
 import type { Category } from "@/types/catalog";
 
 /**
@@ -31,8 +31,20 @@ export const categories: Category[] = [
   {
     slug: "fashion-style",
     name: "Fashion & Style",
-    description: "Apparel, shoes & accessories worth a look",
+    description: "Everyday dresses, skirts, tops, sweaters & outerwear",
     icon: Shirt,
+  },
+  {
+    slug: "shoes",
+    name: "Shoes",
+    description: "Boots, sneakers, flats, sandals & everyday footwear",
+    icon: Footprints,
+  },
+  {
+    slug: "jewelry-accessories",
+    name: "Jewelry & Accessories",
+    description: "Jewelry, watches, bags, scarves & finishing touches",
+    icon: Watch,
   },
   {
     slug: "shabbos-elegant",

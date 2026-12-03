@@ -152,6 +152,8 @@ export interface Product {
   store: string;
   /** WHAT the item is — one of the controlled values in lib/data/productCategories.ts. Never age/gender — use `audience` for that. */
   category: ProductCategoryType;
+  /** Optional extra categories this product should also appear under (e.g. suspender skirts in both skirts and dresses). */
+  secondaryCategories?: ProductCategoryType[];
   /** Optional — must match a `Collection.slug` from lib/data/collections.ts if set. */
   collection?: string;
   /** WHO the item is for — clothing/fashion products only, omit otherwise. One of the 10 values above. */

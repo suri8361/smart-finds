@@ -30,13 +30,15 @@ export const productCategories: ProductCategoryOption[] = [
   { value: "sets", label: "Sets", group: "fashion-style" },
   { value: "jumpsuits", label: "Jumpsuits", group: "fashion-style" },
   { value: "pajamas", label: "Pajamas", group: "fashion-style" },
-  { value: "coats-jackets", label: "Outerwear", group: "fashion-style" },
-  { value: "shoes", label: "Shoes", group: "fashion-style" },
-  { value: "boots", label: "Boots", group: "fashion-style" },
-  { value: "sandals", label: "Sandals", group: "fashion-style" },
-  { value: "sneakers", label: "Sneakers", group: "fashion-style" },
-  { value: "bags", label: "Bags", group: "fashion-style" },
-  { value: "accessories", label: "Accessories", group: "fashion-style" },
+  { value: "coats-jackets", label: "Jackets & Coats", group: "fashion-style" },
+  // Its own nav group: Shoes
+  { value: "shoes", label: "Shoes", group: "shoes" },
+  { value: "boots", label: "Boots", group: "shoes" },
+  { value: "sandals", label: "Sandals", group: "shoes" },
+  { value: "sneakers", label: "Sneakers", group: "shoes" },
+  // Its own nav group: Jewelry & Accessories
+  { value: "accessories", label: "Jewelry & Accessories", group: "jewelry-accessories" },
+  { value: "bags", label: "Bags", group: "jewelry-accessories" },
   // Its own nav group: elegant, modest picks (clothing, shoes, bags)
   { value: "shabbos-elegant", label: "Shabbos & Elegant", group: "shabbos-elegant" },
   // Everything else

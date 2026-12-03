@@ -20,7 +20,9 @@ import {
 const CATEGORY_COVER_SLUGS: Record<string, string> = {
   "home-kitchen": "farberware-forged-induction-ceramic-nonstick-cookware-set-12",
   "tech-electronics": "kodak-pixpro-fz45-16mp-compact-digital-camera-4x",
-  "fashion-style": "project-cloud-100-genuine-leather-micro-boots-for",
+  "fashion-style": "cable-knit-sweater",
+  shoes: "project-cloud-100-genuine-leather-micro-boots-for",
+  "jewelry-accessories": "coach-greta-gold-tone-bracelet-watch",
   "shabbos-elegant": "european-and-american-style-mesh-long-sleeved-a",
   "yom-tov-holidays": "upgraded-37-keys-kids-piano-keyboard-with-mic",
   "tried-true": "women-s-tall-waterproof-rain-boots-rubber-wide",
