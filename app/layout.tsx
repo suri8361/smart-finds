@@ -53,8 +53,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <meta
           name="impact-site-verification"
-          content="4b728829-5014-45cb-bf5c-9a2551c232f6"
-          {...({ value: "4b728829-5014-45cb-bf5c-9a2551c232f6" } as Record<string, string>)}
+          {...({ value: "dbf8bfea-5c35-4cbe-a2dd-9b62c5292b68" } as Record<string, string>)}
         />
       </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
